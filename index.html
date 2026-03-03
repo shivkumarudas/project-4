@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ Assessment Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1>MCQ Assessment Portal</h1>
+      <p>Timed assessments with secure session control.</p>
+    </header>
+
+    <section id="authView" class="card">
+      <h2>Login</h2>
+      <form id="loginForm" novalidate>
+        <label for="loginInput">Username or Email</label>
+        <input id="loginInput" name="loginInput" type="text" autocomplete="username" required>
+
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" name="passwordInput" type="password" autocomplete="current-password" required>
+
+        <button type="submit">Login</button>
+      </form>
+      <p class="hint">Demo credentials: <code>student</code> / <code>password123</code></p>
+      <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="portalView" class="hidden">
+      <section class="card toolbar">
+        <div>
+          <h2 id="welcomeTitle"></h2>
+          <p class="meta">Session started: <span id="sessionStarted"></span></p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="toggleProfileBtn" type="button" class="secondary">Update Profile</button>
+          <button id="togglePasswordBtn" type="button" class="secondary">Change Password</button>
+          <button id="closeSessionBtn" type="button" class="warning">Close Session</button>
+          <button id="logoutBtn" type="button" class="danger">Logout</button>
+        </div>
+      </section>
+
+      <section id="profilePanel" class="card hidden">
+        <h3>Update Profile</h3>
+        <form id="profileForm" novalidate>
+          <label for="fullNameInput">Full Name</label>
+          <input id="fullNameInput" name="fullNameInput" type="text" required>
+
+          <label for="usernameInput">Username</label>
+          <input id="usernameInput" name="usernameInput" type="text" required>
+
+          <label for="emailInput">Email</label>
+          <input id="emailInput" name="emailInput" type="email" required>
+
+          <button type="submit">Save Profile</button>
+        </form>
+        <p id="profileMessage" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="passwordPanel" class="card hidden">
+        <h3>Change Password</h3>
+        <form id="passwordForm" novalidate>
+          <label for="currentPasswordInput">Current Password</label>
+          <input id="currentPasswordInput" name="currentPasswordInput" type="password" required>
+
+          <label for="newPasswordInput">New Password</label>
+          <input id="newPasswordInput" name="newPasswordInput" type="password" required>
+
+          <label for="confirmPasswordInput">Confirm New Password</label>
+          <input id="confirmPasswordInput" name="confirmPasswordInput" type="password" required>
+
+          <button type="submit">Update Password</button>
+        </form>
+        <p id="passwordMessage" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <div class="quiz-head">
+          <h3>MCQ Test</h3>
+          <span id="timerBadge" class="timer">00:00</span>
+        </div>
+        <p class="meta">Timer auto-submits when it reaches zero.</p>
+
+        <form id="quizForm" novalidate></form>
+
+        <div class="quiz-actions">
+          <button id="submitQuizBtn" type="button">Submit Answers</button>
+          <button id="startNewSessionBtn" type="button" class="secondary hidden">Start New Quiz Session</button>
+        </div>
+
+        <p id="quizMessage" class="message" role="status" aria-live="polite"></p>
+        <div id="resultPanel" class="result hidden"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
